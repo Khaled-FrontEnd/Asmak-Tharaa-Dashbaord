@@ -2,8 +2,10 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useDate } from "../../Contexts/DateContext";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const YearlyOrders = ({ period }) => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("all");
   const [ordersData, setOrdersData] = useState([]);
   const [filteredOrders, setFilteredOrders] = useState([]);
@@ -134,21 +136,21 @@ const YearlyOrders = ({ period }) => {
           bg: "#e9fff0",
           color: "#0f7a3a",
           border: "#dff7e6",
-          text: "Paid",
+          text: t('paid'),
         };
       case false:
         return {
           bg: "#fff4e6",
           color: "#b66a00",
           border: "#fbebd8",
-          text: "Unpaid",
+          text: t('unpaid'),
         };
       default:
         return {
           bg: "#e9fff0",
           color: "#0f7a3a",
           border: "#dff7e6",
-          text: "On Delivery",
+          text: t('on_delivery'),
         };
     }
   };
@@ -160,42 +162,42 @@ const YearlyOrders = ({ period }) => {
           bg: "#e6fff0",
           color: "#695abfff",
           border: "#d6f7df",
-          text: "Waiting",
+          text: t('waiting'),
         };
       case 1:
         return {
           bg: "#e6fff0",
           color: "#402bffff",
           border: "#d6f7df",
-          text: "Preparing",
+          text: t('preparing'),
         };
       case 2:
         return {
           bg: "#e6fff0",
           color: "#4a1515ff",
           border: "#d6f7df",
-          text: "Delivering",
+          text: t('delivering'),
         };
       case 3:
         return {
           bg: "#ffecec",
           color: "green",
           border: "#f7d0d6",
-          text: "Done",
+          text: t('done'),
         };
       case 4:
         return {
           bg: "#dfe7ff",
           color: "red",
           border: "#dfe6ff",
-          text: "Cancelled",
+          text: t('cancelled'),
         };
       default:
         return {
           bg: "#e6fff0",
           color: "red",
           border: "#d6f7df",
-          text: "UnKnown",
+          text: t('unknown'),
         };
     }
   };
@@ -212,19 +214,10 @@ const YearlyOrders = ({ period }) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // const callCenterRes = await axios.get(
-        //   "https://tharaa.premiumasp.net/api/CallcenterOrder",
-        //   { headers: { Authorization: `Bearer ${token}` } }
-        // );
-
         const ordersRes = await axios.get(
           "https://tharaa.premiumasp.net/api/Order",
           { headers: { Authorization: `Bearer ${token}` } }
         );
-
-        // const callCenterData = Array.isArray(callCenterRes?.data?.data)
-        //   ? callCenterRes.data.data
-        //   : [];
 
         const ordersDataApi = Array.isArray(ordersRes?.data?.data)
           ? ordersRes.data.data
@@ -233,8 +226,6 @@ const YearlyOrders = ({ period }) => {
         const filteredOrdersByPeriod = ordersDataApi.filter((order) =>
           isDateInPeriod(order?.createdAt, period)
         );
-        console.log(ordersDataApi);
-        console.log(filteredOrdersByPeriod);
 
         setOrdersData(filteredOrdersByPeriod);
         setFilteredOrders(filteredOrdersByPeriod);
@@ -339,7 +330,6 @@ const YearlyOrders = ({ period }) => {
       });
   }, []);
   const [trendingItems, setTrendingItems] = useState([]);
-  console.log(ordersData);
 
   return (
     <div className="outer-frame d-flex justify-content-center align-items-start py-4">
@@ -356,10 +346,10 @@ const YearlyOrders = ({ period }) => {
                     maxWidth: "90vw",
                   }}
                 >
-                  <div className="small text-muted mb-2">{period} income</div>
+                  <div className="small text-muted mb-2">{period} {t('income')}</div>
                   <div className="d-flex justify-content-between align-items-center">
                     <div className="h6 mb-0" style={{ whiteSpace: "nowrap" }}>
-                      {TotalProfit.toLocaleString()} SAR
+                      {TotalProfit.toLocaleString()} {t('sar')}
                     </div>
                     <div
                       className="badge"
@@ -384,10 +374,10 @@ const YearlyOrders = ({ period }) => {
                     maxWidth: "90vw",
                   }}
                 >
-                  <div className="small text-muted mb-2">{period} Revenue</div>
+                  <div className="small text-muted mb-2">{period} {t('revenue')}</div>
                   <div className="d-flex justify-content-between align-items-center">
                     <div className="h6 mb-0" style={{ whiteSpace: "nowrap" }}>
-                      {Revenue?.toLocaleString()} SAR
+                      {Revenue?.toLocaleString()} {t('sar')}
                     </div>
                     <div
                       className="badge"
@@ -412,7 +402,7 @@ const YearlyOrders = ({ period }) => {
                     maxWidth: "90vw",
                   }}
                 >
-                  <div className="small text-muted mb-2">Total Orders</div>
+                  <div className="small text-muted mb-2">{t('total_orders')}</div>
                   <div className="h6 mb-0">{totalOrders}</div>
                 </div>
               </div>
@@ -426,7 +416,7 @@ const YearlyOrders = ({ period }) => {
                     maxWidth: "90vw",
                   }}
                 >
-                  <div className="small text-muted mb-2">Best Selling</div>
+                  <div className="small text-muted mb-2">{t('best_selling')}</div>
                   <div className="h6 mb-0">{trendingItems?.length || 0}</div>
                 </div>
               </div>
@@ -434,18 +424,18 @@ const YearlyOrders = ({ period }) => {
 
             {/* Page title */}
             <div className="mb-3">
-              <h4 className="mb-1">Orders</h4>
+              <h4 className="mb-1">{t('orders')}</h4>
               <div className="small text-muted">
-                Dashboard › Orders ›{" "}
+                {t('dashboard')} › {t('orders')} ›{" "}
                 <span style={{ color: "#0b63c6", fontWeight: "600" }}>
                   {period === "week"
-                    ? "Weekly"
+                    ? t('weekly')
                     : period === "month"
-                    ? "Monthly"
+                    ? t('monthly')
                     : period === "year"
-                    ? "Yearly"
-                    : "All"}{" "}
-                  Orders
+                    ? t('yearly')
+                    : t('all')}{" "}
+                  {t('orders')}
                 </span>
               </div>
             </div>
@@ -457,7 +447,7 @@ const YearlyOrders = ({ period }) => {
               <div className="inner-search d-flex flex-grow-1">
                 <input
                   className="form-control me-2"
-                  placeholder="Search for id, name, email"
+                  placeholder={t('search_placeholder')}
                   value={searchTerm}
                   onChange={(e) => handleSearch(e.target.value)}
                 />
@@ -473,7 +463,7 @@ const YearlyOrders = ({ period }) => {
                     print();
                   }}
                 >
-                  <i className="bi bi-download"></i> Export
+                  <i className="bi bi-download"></i> {t('export')}
                 </button>
               </div>
             </div>
@@ -494,7 +484,7 @@ const YearlyOrders = ({ period }) => {
                       }`}
                       onClick={() => setActiveTab("all")}
                     >
-                      All Orders ({totalOrders})
+                      {t('all_orders')} ({totalOrders})
                     </button>
                   </div>
                   <div className="nav-item flex-shrink-0">
@@ -504,7 +494,7 @@ const YearlyOrders = ({ period }) => {
                       }`}
                       onClick={() => setActiveTab("waiting")}
                     >
-                      Waiting ({waitingOrders})
+                      {t('waiting')} ({waitingOrders})
                     </button>
                   </div>
                   <div className="nav-item flex-shrink-0">
@@ -514,7 +504,7 @@ const YearlyOrders = ({ period }) => {
                       }`}
                       onClick={() => setActiveTab("preparing")}
                     >
-                      preparing ({preparingOrders})
+                      {t('preparing')} ({preparingOrders})
                     </button>
                   </div>
                   <div className="nav-item flex-shrink-0">
@@ -524,7 +514,7 @@ const YearlyOrders = ({ period }) => {
                       }`}
                       onClick={() => setActiveTab("delivering")}
                     >
-                      Delivering ({deliveringOrders})
+                      {t('delivering')} ({deliveringOrders})
                     </button>
                   </div>
                   <div className="nav-item flex-shrink-0">
@@ -534,7 +524,7 @@ const YearlyOrders = ({ period }) => {
                       }`}
                       onClick={() => setActiveTab("done")}
                     >
-                      Done ({doneOrders})
+                      {t('done')} ({doneOrders})
                     </button>
                   </div>
                   <div className="nav-item flex-shrink-0">
@@ -544,7 +534,7 @@ const YearlyOrders = ({ period }) => {
                       }`}
                       onClick={() => setActiveTab("cancelled")}
                     >
-                      Cancelled ({cancelledOrders})
+                      {t('cancelled')} ({cancelledOrders})
                     </button>
                   </div>
                 </div>
@@ -558,13 +548,13 @@ const YearlyOrders = ({ period }) => {
                     <table className="table mb-0 align-middle">
                       <thead className="table-light">
                         <tr>
-                          <th>id</th>
-                          <th>Customer</th>
-                          <th>Price</th>
-                          <th>Date</th>
-                          <th>Payment</th>
-                          <th>Status</th>
-                          <th className="text-end">Action</th>
+                          <th>{t('id')}</th>
+                          <th>{t('customer')}</th>
+                          <th>{t('price')}</th>
+                          <th>{t('date')}</th>
+                          <th>{t('payment')}</th>
+                          <th>{t('status')}</th>
+                          <th className="text-end">{t('action')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -582,7 +572,7 @@ const YearlyOrders = ({ period }) => {
                                 <tr key={index}>
                                   <td>{order.orderId}</td>
                                   <td>{order.customerName || "N/A"}</td>
-                                  <td>{order.totalPrice || 0} SAR</td>
+                                  <td>{order.totalPrice || 0} {t('sar')}</td>
                                   <td>{formatDate(order.createdAt)}</td>
                                   <td>
                                     <span
@@ -611,7 +601,7 @@ const YearlyOrders = ({ period }) => {
                                   <td className="text-end">
                                     <Link to={`/orderlist/${order.orderId}/mm`}>
                                       <button className="btn btn-sm btn-outline-primary me-1">
-                                        View
+                                        {t('view')}
                                       </button>
                                     </Link>
                                   </td>
@@ -621,7 +611,7 @@ const YearlyOrders = ({ period }) => {
                         ) : (
                           <tr>
                             <td colSpan="7" className="text-center py-4">
-                              No orders found
+                              {t('no_orders_found')}
                             </td>
                           </tr>
                         )}

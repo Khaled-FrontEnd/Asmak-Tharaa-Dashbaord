@@ -7,8 +7,10 @@ import axios from "axios";
 import TrendingOrders from "./TrendingOrders";
 import { GoArrowUpRight } from "react-icons/go";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function MainHome() {
+  const { t, i18n } = useTranslation();
   let token = JSON.parse(localStorage.token);
   const { today, lastWeek, currentMonth } = useDate();
   let [Revenue, setRevenue] = useState(0);
@@ -74,6 +76,7 @@ function MainHome() {
         console.error("Error fetching financial data:", error);
       });
   }, []);
+  let lang = i18n.language
 
   return (
     <div
@@ -120,14 +123,14 @@ function MainHome() {
         >
           <Link to={"/dashboard/revenue"} style={{color:'#333'}}>
             <GoArrowUpRight
-              style={{ position: "absolute", right: 10 }}
+              style={{ position: "absolute", right: lang == 'en'?10:'auto', left:lang == 'ar'?10:'auto'  }}
               size={"1.8rem"}
             />
           </Link>
-          <p style={{ fontSize: "16px", fontWeight: 600 }}>Total Revenue</p>
+          <p style={{ fontSize: "16px", fontWeight: 600 }}>{t('total_revenue')}</p>
           <div style={{ display: "flex", gap: "10px", textAlign: "right" }}>
             <p style={{ fontSize: "30px", whiteSpace: "nowrap" }}>
-              {Revenue?.toLocaleString()} SAR
+              {Revenue?.toLocaleString()} {t('sar')}
             </p>
           </div>
           <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
@@ -144,7 +147,7 @@ function MainHome() {
               <FaArrowTrendUp /> 0%
             </p>
             <p style={{ fontSize: "12px", color: "rgba(115, 115, 115, 1)" }}>
-              From last week
+              {t('from_last_week')}
             </p>
           </div>
         </div>
@@ -166,11 +169,11 @@ function MainHome() {
         >
           <Link to={"/orderlist/weekly"}  style={{color:'#333'}}>
             <GoArrowUpRight
-              style={{ position: "absolute", right: 10 }}
+              style={{ position: "absolute", right: lang == 'en'?10:'auto', left:lang == 'ar'?10:'auto' }}
               size={"1.8rem"}
             />
           </Link>
-          <p style={{ fontSize: "16px", fontWeight: 600 }}>Total orders</p>
+          <p style={{ fontSize: "16px", fontWeight: 600 }}>{t('total_orders')}</p>
           <div style={{ display: "flex", gap: "10px", textAlign: "right" }}>
             <p style={{ fontSize: "30px", color: "rgba(26, 113, 246, 1)" }}>
               {TotalOrders}
@@ -190,7 +193,7 @@ function MainHome() {
               <FaArrowTrendUp /> 0%
             </p>
             <p style={{ fontSize: "12px", color: "rgba(115, 115, 115, 1)" }}>
-              From last week
+              {t('from_last_week')}
             </p>
           </div>
         </div>
@@ -212,14 +215,14 @@ function MainHome() {
         >
           <Link to={'transaction'} style={{color:'#333'}}>
             <GoArrowUpRight
-              style={{ position: "absolute", right: 10 }}
+              style={{ position: "absolute", right: lang == 'en'?10:'auto', left:lang == 'ar'?10:'auto' }}
               size={"1.8rem"}
             />
           </Link>
-          <p style={{ fontSize: "16px", fontWeight: 600 }}>Total Transaction</p>
+          <p style={{ fontSize: "16px", fontWeight: 600 }}>{t('total_transaction')}</p>
           <div style={{ display: "flex", gap: "10px", textAlign: "right" }}>
             <p style={{ fontSize: "30px", color: "rgba(26, 113, 246, 1)" }}>
-              {TotalProfit.toLocaleString()} SAR
+              {TotalProfit.toLocaleString()} {t('sar')}
             </p>
           </div>
           <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
@@ -236,7 +239,7 @@ function MainHome() {
               <FaArrowTrendUp /> 0%
             </p>
             <p style={{ fontSize: "12px", color: "rgba(115, 115, 115, 1)" }}>
-              From last week
+              {t('from_last_week')}
             </p>
           </div>
         </div>
@@ -255,14 +258,10 @@ function MainHome() {
           }}
           className="stat-card"
         >
-          {/* <GoArrowUpRight
-            style={{ position: "absolute", right: 10 }}
-            size={"1.8rem"}
-          /> */}
-          <p style={{ fontSize: "16px", fontWeight: 600 }}>Total Loss</p>
+          <p style={{ fontSize: "16px", fontWeight: 600 }}>{t('total_loss')}</p>
           <div style={{ display: "flex", gap: "10px", textAlign: "right" }}>
             <p style={{ fontSize: "30px", color: "rgba(26, 113, 246, 1)" }}>
-              {TotalLoss.toLocaleString()} SAR
+              {TotalLoss.toLocaleString()} {t('sar')}
             </p>
           </div>
           <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
@@ -279,7 +278,7 @@ function MainHome() {
               <FaArrowTrendUp /> 0%
             </p>
             <p style={{ fontSize: "12px", color: "rgba(115, 115, 115, 1)" }}>
-              From last week
+              {t('from_last_week')}
             </p>
           </div>
         </div>
@@ -301,14 +300,14 @@ function MainHome() {
         >
           <Link to={"expenses"} style={{color:'#333'}}>
             <GoArrowUpRight
-              style={{ position: "absolute", right: 10 }}
+              style={{ position: "absolute", right: lang == 'en'?10:'auto', left:lang == 'ar'?10:'auto'  }}
               size={"1.8rem"}
             />
           </Link>
-          <p style={{ fontSize: "16px", fontWeight: 600 }}>Total Expenses</p>
+          <p style={{ fontSize: "16px", fontWeight: 600 }}>{t('total_expenses')}</p>
           <div style={{ display: "flex", gap: "10px", textAlign: "right" }}>
             <p style={{ fontSize: "30px", color: "rgba(26, 113, 246, 1)" }}>
-              {TotalExpenses?.toLocaleString()} SAR
+              {TotalExpenses?.toLocaleString()} {t('sar')}
             </p>
           </div>
           <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
@@ -325,7 +324,7 @@ function MainHome() {
               <FaArrowTrendUp /> 0%
             </p>
             <p style={{ fontSize: "12px", color: "rgba(115, 115, 115, 1)" }}>
-              From last week
+              {t('from_last_week')}
             </p>
           </div>
         </div>

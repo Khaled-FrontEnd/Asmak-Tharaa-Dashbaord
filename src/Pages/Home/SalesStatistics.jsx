@@ -9,6 +9,7 @@ import {
 import { PieChart } from "@mui/x-charts/PieChart";
 import { styled } from "@mui/material/styles";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 const StatsContainer = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(3),
@@ -27,6 +28,7 @@ const StatsContainer = styled(Paper)(({ theme }) => ({
 }));
 
 const SalesStatisticsWithChart = () => {
+  const { t } = useTranslation();
   const [statsData, setStatsData] = useState([]);
   const [chartData, setChartData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -51,7 +53,7 @@ const SalesStatisticsWithChart = () => {
       const formattedData = apiData
         .map((item, index) => ({
           category: item.category.replace(/_/g, " ").toLowerCase(),
-          orders: `${item.totalOrders} orders`,
+          orders: `${item.totalOrders} ${t('orders')}`,
           totalOrders: item.totalOrders,
           percentage: Math.round((item.totalOrders / totalOrders) * 100),
           color: colors[index % colors.length]
@@ -75,7 +77,7 @@ const SalesStatisticsWithChart = () => {
   if (loading) {
     return (
       <StatsContainer>
-        <Typography>Loading...</Typography>
+        <Typography>{t('loading')}</Typography>
       </StatsContainer>
     );
   }
@@ -93,7 +95,7 @@ const SalesStatisticsWithChart = () => {
       }}>
         <CardContent style={{ padding: 0 }}>
           <Typography variant="h5" gutterBottom fontWeight="700" fontSize={{ xs: '1.2rem', md: '1.5rem' }}>
-            Statistics
+            {t('statistics')}
           </Typography>
           <Typography
             variant="body2"
@@ -102,7 +104,7 @@ const SalesStatisticsWithChart = () => {
             sx={{ marginBottom: 1 }}
             fontSize={{ xs: '0.8rem', md: '0.875rem' }}
           >
-            sales details
+            {t('sales_details')}
           </Typography>
 
           {statsData.map((stat, index) => (

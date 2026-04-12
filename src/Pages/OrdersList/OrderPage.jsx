@@ -17,6 +17,7 @@ import {
 } from "@mui/joy";
 import "./OrderPage.css";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 // Fix Leaflet icons
 import L from 'leaflet';
@@ -30,6 +31,7 @@ L.Icon.Default.mergeOptions({
 });
 
 const OrderPage = () => {
+  const { t } = useTranslation();
   const { id, method } = useParams();
   const [order, setOrder] = useState(null);
   const [address, setAddress] = useState(null);
@@ -112,7 +114,7 @@ const OrderPage = () => {
         .catch((err) => {
           console.log(err);
           setLoading(false);
-          toast.error("Failed to load order details");
+          toast.error(t('failed_to_load_order'));
         });
     } else {
       axios
@@ -156,7 +158,7 @@ const OrderPage = () => {
         .catch((err) => {
           console.log(err);
           setLoading(false);
-          toast.error("Failed to load order details");
+          toast.error(t('failed_to_load_order'));
         });
     }
   };
@@ -228,7 +230,7 @@ const OrderPage = () => {
           toast.error(
             err.response?.data?.message ||
               err.message ||
-              "Failed to update status"
+              t('failed_to_update_status')
           );
         });
     }
@@ -254,11 +256,11 @@ const OrderPage = () => {
             toast.error(
               err.response?.data?.message ||
                 err.message ||
-                "Failed to assign delivery"
+                t('failed_to_assign_delivery')
             );
           });
       } else {
-        toast.error("Please enter Delivery ID!");
+        toast.error(t('enter_delivery_id'));
       }
     }
     if (newState != 2 && method === "mm") {
@@ -274,7 +276,7 @@ const OrderPage = () => {
           }
         )
         .then((res) => {
-          toast.success(res.data || "Status updated successfully");
+          toast.success(res.data || t('status_updated'));
           setOpenModal(false);
           getOrder();
         })
@@ -282,7 +284,7 @@ const OrderPage = () => {
           toast.error(
             err.response?.data?.message ||
               err.message ||
-              "Failed to update status"
+              t('failed_to_update_status')
           );
         });
     }
@@ -308,11 +310,11 @@ const OrderPage = () => {
             toast.error(
               err.response?.data?.message ||
                 err.message ||
-                "Failed to assign delivery"
+                t('failed_to_assign_delivery')
             );
           });
       } else {
-        toast.error("Please enter Delivery ID!");
+        toast.error(t('enter_delivery_id'));
       }
     }
   };
@@ -337,8 +339,8 @@ const OrderPage = () => {
   if (!order) {
     return (
       <div className="error-container">
-        <h2>Order Not Found</h2>
-        <p>The requested order could not be loaded.</p>
+        <h2>{t('order_not_found')}</h2>
+        <p>{t('order_could_not_be_loaded')}</p>
       </div>
     );
   }
@@ -365,13 +367,13 @@ const OrderPage = () => {
 
   const getStateText = (state) => {
     const states = {
-      0: "Waiting",
-      1: "Preparing",
-      2: "On The Way",
-      3: "Delivered",
-      4: "Cancelled",
+      0: t('waiting'),
+      1: t('preparing'),
+      2: t('on_the_way'),
+      3: t('delivered'),
+      4: t('cancelled'),
     };
-    return states[state] || "Unknown";
+    return states[state] || t('unknown');
   };
 
   // Check if coordinates are valid
@@ -388,45 +390,45 @@ const OrderPage = () => {
 
   return (
     <div className="order-page">
-      <h2 className="page-title">Order Details</h2>
+      <h2 className="page-title">{t('order_details')}</h2>
 
       <div className="order-content">
         {/* Order Header Info */}
         <div className="order-header">
           <div className="info-row">
-            <h5>Order No:</h5>
+            <h5>{t('order_no')}:</h5>
             <h5 className="info-value">#{order?.orderId}</h5>
           </div>
 
           <div className="info-row">
-            <h5>From:</h5>
+            <h5>{t('from')}:</h5>
             <h5 className="info-value">
               {new Date(order?.createdAt).toLocaleString()}
             </h5>
           </div>
 
           <div className="info-row">
-            <h5>Customer No:</h5>
+            <h5>{t('customer_no')}:</h5>
             <h5 className="info-value">#{order?.customerId}</h5>
           </div>
 
           <div className="info-row">
-            <h5>Payment Method:</h5>
+            <h5>{t('payment_method')}:</h5>
             <h5 className="info-value">
-              {order.paymentMethod == 1 ? "Credit Card" : "On Delivery"}
+              {order.paymentMethod == 1 ? t('credit_card') : t('on_delivery')}
             </h5>
           </div>
 
           <div className="info-row">
-            <h5>State:</h5>
+            <h5>{t('state')}:</h5>
             <h5 style={getStateStyles(order?.state)}>
               {getStateText(order?.state)}
             </h5>
-            {order.state !== 3 &&
+            {/* {order.state !== 3 &&
             <Button size="sm" color="danger" onClick={handleChangeState}>
-              Change State
+              {t('change_state')}
             </Button>
-            }
+            } */}
           </div>
         </div>
 
@@ -434,16 +436,16 @@ const OrderPage = () => {
         <div className="content-grid">
           {/* Product Details */}
           <div className="info-section">
-            <h4>Product Details</h4>
+            <h4>{t('product_details')}</h4>
             <div
               className="items-grid"
               style={{ maxHeight: "170px", overflowY: "auto" }}
             >
               {order?.orderItems?.map((item, index) => (
                 <div key={index} className="info-card">
-                  <h5>Item Name: {item?.productName}</h5>
-                  <h5>Quantity: {item?.quantity}</h5>
-                  <h5>Price: {item?.price} SR</h5>
+                  <h5>{t('item_name')}: {item?.productName}</h5>
+                  <h5>{t('quantity')}: {item?.quantity}</h5>
+                  <h5>{t('price')}: {item?.price} {t('sar')}</h5>
                 </div>
               ))}
             </div>
@@ -451,19 +453,19 @@ const OrderPage = () => {
 
           {/* Billing Information */}
           <div className="info-section">
-            <h4>Billing Information</h4>
+            <h4>{t('billing_information')}</h4>
             <div className="info-card">
-              <h5>{order?.customerName || "Customer"}</h5>
+              <h5>{order?.customerName || t('customer')}</h5>
               <div className="detail-row">
-                <span>Customer Name:</span>
-                <span>{order?.customerName || "Not provided"}</span>
+                <span>{t('customer_name')}:</span>
+                <span>{order?.customerName || t('not_provided')}</span>
               </div>
               <div className="detail-row">
-                <span>Customer Email:</span>
-                <span>{order?.customerEmail || "Not provided"}</span>
+                <span>{t('customer_email')}:</span>
+                <span>{order?.customerEmail || t('not_provided')}</span>
               </div>
               <div className="detail-row">
-                <span>Coordinates:</span>
+                <span>{t('coordinates')}:</span>
                 <span>
                   {order?.customerLat}, {order?.customerLng}
                 </span>
@@ -473,59 +475,55 @@ const OrderPage = () => {
 
           {/* Commissary Information */}
           <div className="info-section">
-            <h4>Driver Information</h4>
+            <h4>{t('driver_information')}</h4>
             <div className="info-card">
-              <h5>Delivery Info</h5>
+              <h5>{t('delivery_info')}</h5>
               {order?.deliveryId ? (
                 <>
                   <div className="detail-row">
-                    <span>Driver Name:</span>
-                    <span>{deliveryInfo?.driverName || "Loading..."}</span>
+                    <span>{t('driver_name')}:</span>
+                    <span>{deliveryInfo?.driverName || t('loading')}</span>
                   </div>
                   <div className="detail-row">
-                    <span>Phone Number:</span>
-                    <span>{deliveryInfo?.driverPhone || "Loading..."}</span>
+                    <span>{t('phone_number')}:</span>
+                    <span>{deliveryInfo?.driverPhone || t('loading')}</span>
                   </div>
                   <div className="detail-row">
-                    <span>Salary:</span>
+                    <span>{t('salary')}:</span>
                     <span>{deliveryInfo?.salary || 0}</span>
                   </div>
                 </>
               ) : (
-                <h4>Not Available Now!</h4>
+                <h4>{t('not_available_now')}</h4>
               )}
             </div>
           </div>
 
           {/* Order Summary */}
           <div className="info-section">
-            <h4>Order Summary</h4>
+            <h4>{t('order_summary')}</h4>
             <div className="info-card summary-card">
               <div className="detail-row">
-                <span>Product Price:</span>
-                <span>{order?.totalPrice} SAR</span>
+                <span>{t('product_price')}:</span>
+                <span>{order?.totalPrice} {t('sar')}</span>
               </div>
               <div className="detail-row">
-                <span>Delivery:</span>
-                <span>{Number(order?.totalPrice) > 300 ? "free" : deliveryInfo?.salary || 'paid'}</span>
+                <span>{t('delivery')}:</span>
+                <span>{Number(order?.totalPrice) > 300 ? t('free') : deliveryInfo?.salary || t('paid')}</span>
               </div>
               <div className="detail-row total-row">
-                <strong>Total:</strong>
-                <strong>{order?.totalPrice && deliveryInfo?.salary ? Number(order?.totalPrice + deliveryInfo?.salary) : order.totalPrice} SAR</strong>
+                <strong>{t('total')}:</strong>
+                <strong>{order?.totalPrice && deliveryInfo?.salary ? Number(order?.totalPrice + deliveryInfo?.salary) : order.totalPrice} {t('sar')}</strong>
               </div>
             </div>
           </div>
 
           {/* Time and Location */}
           <div className="info-section">
-            <h4>Location</h4>
+            <h4>{t('location')}</h4>
             <div className="info-card">
-              {/* <div className="detail-row">
-                <span>Time Waiting to Order:</span>
-                <span>Not Available</span>
-              </div> */}
               {/* <h5 style={{ marginTop: "10px", marginBottom: "10px" }}>
-                {order?.customerAddress || "Address not available"}
+                {order?.customerAddress || t('address_not_available')}
               </h5> */}
               {displayCoords && (
                 <div className="map-wrapper">
@@ -547,19 +545,19 @@ const OrderPage = () => {
                     />
                     <Marker position={[displayCoords.lat, displayCoords.lng]}>
                       <Popup>
-                        Order Location
+                        {t('order_location')}
                         <br />
-                        Lat: {displayCoords.lat.toFixed(6)}
+                        {t('lat')}: {displayCoords.lat.toFixed(6)}
                         <br />
-                        Lng: {displayCoords.lng.toFixed(6)}
+                        {t('lng')}: {displayCoords.lng.toFixed(6)}
                         <br />
-                        {order?.customerAddress && `Address: ${order.customerAddress}`}
+                        {order?.customerAddress && `${t('address')}: ${order.customerAddress}`}
                       </Popup>
                     </Marker>
                   </MapContainer>
                   {/* Show coordinates info */}
                   <div className="detail-row" style={{ marginTop: "10px", fontSize: "0.9em", color: "#666" }}>
-                    <span>GPS Coordinates:</span>
+                    <span>{t('gps_coordinates')}:</span>
                     <span>
                       {displayCoords.lat.toFixed(6)}, {displayCoords.lng.toFixed(6)}
                     </span>
@@ -575,31 +573,31 @@ const OrderPage = () => {
       <Modal open={openModal} onClose={() => setOpenModal(false)}>
         <ModalDialog>
           <Typography level="h5" component="h2" mb={2}>
-            Change Order State
+            {t('change_order_state')}
           </Typography>
 
           <FormControl>
-            <FormLabel>New State</FormLabel>
+            <FormLabel>{t('new_state')}</FormLabel>
             <Select
               value={newState}
               onChange={(e, newValue) => setNewState(newValue)}
             >
-              <Option value="0">Waiting</Option>
-              <Option value="1">Preparing</Option>
-              <Option value="2">On The Way</Option>
-              <Option value="3">Delivered</Option>
-              <Option value="4">Cancelled</Option>
+              <Option value="0">{t('waiting')}</Option>
+              <Option value="1">{t('preparing')}</Option>
+              <Option value="2">{t('on_the_way')}</Option>
+              <Option value="3">{t('delivered')}</Option>
+              <Option value="4">{t('cancelled')}</Option>
             </Select>
           </FormControl>
 
           {/* Show Delivery ID input only when state is 2 (On The Way) */}
           {newState === "2" && (
             <FormControl sx={{ mt: 2 }}>
-              <FormLabel>Delivery ID</FormLabel>
+              <FormLabel>{t('delivery_id')}</FormLabel>
               <Input
                 value={deliveryId}
                 onChange={(e) => setDeliveryId(e.target.value)}
-                placeholder="Enter delivery ID"
+                placeholder={t('enter_delivery_id')}
                 type="number"
               />
             </FormControl>
@@ -609,9 +607,9 @@ const OrderPage = () => {
             sx={{ mt: 3, display: "flex", gap: 1, justifyContent: "flex-end" }}
           >
             <Button variant="outlined" onClick={() => setOpenModal(false)}>
-              Cancel
+              {t('cancel')}
             </Button>
-            <Button onClick={handleSubmit}>Update State</Button>
+            <Button onClick={handleSubmit}>{t('update_state')}</Button>
           </Box>
         </ModalDialog>
       </Modal>

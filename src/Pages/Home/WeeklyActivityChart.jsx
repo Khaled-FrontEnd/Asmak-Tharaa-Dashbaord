@@ -3,6 +3,7 @@ import { BarChart } from "@mui/x-charts/BarChart";
 import { Paper, Typography, Box, useTheme } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 const ChartContainer = styled(Paper)(({ theme }) => ({
   borderRadius: theme.spacing(2),
@@ -31,6 +32,7 @@ const ChartPeriod = styled(Typography)(({ theme }) => ({
 }));
 
 const WeeklyActivityChart = () => {
+  const { t } = useTranslation();
   let [ordersData, setOrdersData] = useState([]);
   const [chartData, setChartData] = useState({
     days: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
@@ -117,15 +119,15 @@ const WeeklyActivityChart = () => {
   return (
     <ChartContainer>
       <ChartHeader>
-        <ChartTitle variant="h6">Orders Activety</ChartTitle>
-        <ChartPeriod>Weekly</ChartPeriod>
+        <ChartTitle variant="h6">{t('orders_activity')}</ChartTitle>
+        <ChartPeriod>{t('weekly')}</ChartPeriod>
       </ChartHeader>
 
       <BarChart
         series={[
           {
             data: chartData.values,
-            label: "Orders",
+            label: t('orders'),
             color: "rgba(240, 229, 252, 1)",
           },
         ]}

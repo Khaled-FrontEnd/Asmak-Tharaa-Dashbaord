@@ -1,7 +1,9 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const TrendingOrders = () => {
+  const { t } = useTranslation();
   let token = JSON.parse(localStorage.getItem("token"));
   useEffect(() => {
     axios
@@ -31,7 +33,6 @@ const TrendingOrders = () => {
     },
     title: {
       color: "#333",
-
       marginBottom: "20px",
       fontSize: "24px",
       fontWeight: "bold",
@@ -72,7 +73,7 @@ const TrendingOrders = () => {
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>Trending orders</h2>
+      <h2 style={styles.title}>{t('trending_orders')}</h2>
       <div style={styles.ordersList}>
         {trendingItems.map((item) => (
           <div
@@ -99,7 +100,7 @@ const TrendingOrders = () => {
               style={{ width: "120px", borderRadius:5 }}
             />
             <h3 style={styles.itemName}>{item.name}</h3>
-            <p style={styles.itemPrice}>price: {item.price}</p>
+            <p style={styles.itemPrice}>{t('price')}: {item.price}</p>
           </div>
         ))}
       </div>

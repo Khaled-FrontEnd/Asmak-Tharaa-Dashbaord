@@ -6,6 +6,11 @@ import { Link, useLocation } from "react-router-dom";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 // import { BiFoodMenu } from "react-icons/bi";
 import ManageHistoryIcon from "@mui/icons-material/ManageHistory";
+import DeliveryDiningIcon from "@mui/icons-material/DeliveryDining";
+import { useTranslation } from "react-i18next";
+import TranslateIcon from "@mui/icons-material/Translate";
+import LocalOfferIcon from "@mui/icons-material/LocalOffer"; // أيقونة الكوبونات
+import DiscountIcon from "@mui/icons-material/Discount"; // أيقونة بديلة للكوبونات
 
 const LeftSidebar = () => {
   const [selectedPage, setSelectedPage] = useState(0);
@@ -13,8 +18,9 @@ const LeftSidebar = () => {
   const [showOrderListItems, setShowOrderListItems] = useState(false);
   const [showWarehouseItems, setShowWarehouseItems] = useState(false);
   const [showTeamItems, setShowTeamItems] = useState(false);
+  const [showCouponItems, setShowCouponItems] = useState(false); // حالة للكوبونات
   const [tapParts, setTapParts] = useState([]);
-  const [activeTap, setActiveTap] = useState("dashbaord");
+  const [activeTap, setActiveTap] = useState("dashboard");
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   let location = useLocation().pathname;
@@ -22,7 +28,7 @@ const LeftSidebar = () => {
   useEffect(() => {
     const parts = location.split("/");
     setTapParts(parts);
-    setActiveTap(parts[1]);
+    setActiveTap(parts[1] || "dashboard");
   }, [location]);
 
   // إغلاق السايدبار عند تغيير المسار في الموبايل
@@ -38,6 +44,14 @@ const LeftSidebar = () => {
     window.location.href = "/";
   };
 
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = () => {
+    const currentLang = i18n.language;
+    const newLang = currentLang.startsWith("ar") ? "en" : "ar";
+    i18n.changeLanguage(newLang);
+  };
+
   const sidebarContent = (
     <>
       <div style={{ textAlign: "center" }}>
@@ -46,9 +60,6 @@ const LeftSidebar = () => {
           alt="Logo"
           style={{ height: 120, borderRadius: "50%" }}
         />
-        <Typography variant="h6" sx={{ mb: 3, fontWeight: "bold" }}>
-          Asmak Thraa
-        </Typography>
       </div>
       <div
         style={{
@@ -76,18 +87,18 @@ const LeftSidebar = () => {
               style={{
                 display: "flex",
                 justifyContent: "space-between",
-                background: activeTap == "dashboard" ? "#000" : "#fff",
-                color: activeTap == "dashboard" ? "#fff" : "#000",
+                background: activeTap === "dashboard" ? "#000" : "#fff",
+                color: activeTap === "dashboard" ? "#fff" : "#000",
                 borderRadius: "15px",
                 padding: "10px 10px",
                 alignItems: "center",
               }}
             >
               <Link
-                to={"dashboard"}
+                to={"/dashboard"}
                 style={{
                   textDecoration: "none",
-                  color: activeTap == "dashboard" ? "#fff" : "#000",
+                  color: activeTap === "dashboard" ? "#fff" : "#000",
                   display: "flex",
                   gap: 5,
                 }}
@@ -107,7 +118,7 @@ const LeftSidebar = () => {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <p style={{ fontSize: "16px", margin: 0 }}>Dashboard</p>
+                <p style={{ fontSize: "16px", margin: 0 }}>{t("dashboard")}</p>
               </Link>
 
               {ShowDashbaordItems ? (
@@ -133,7 +144,7 @@ const LeftSidebar = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ fontSize: "16px", margin: 0 }}>Expenses</p>
+                <p style={{ fontSize: "16px", margin: 0 }}>{t("expenses")}</p>
                 <Link to={"/dashboard/expenses"}>
                   <Radio checked={location === "/dashboard/expenses"} />
                 </Link>
@@ -146,8 +157,8 @@ const LeftSidebar = () => {
               style={{
                 display: "flex",
                 justifyContent: "space-between",
-                background: activeTap == "orderlist" ? "#000" : "#fff",
-                color: activeTap == "orderlist" ? "#fff" : "#000",
+                background: activeTap === "orderlist" ? "#000" : "#fff",
+                color: activeTap === "orderlist" ? "#fff" : "#000",
                 borderRadius: "15px",
                 padding: "10px 10px",
                 alignItems: "center",
@@ -158,7 +169,7 @@ const LeftSidebar = () => {
                 to={"/orderlist/yearly"}
                 style={{
                   textDecoration: "none",
-                  color: activeTap == "orderlist" ? "#fff" : "#000",
+                  color: activeTap === "orderlist" ? "#fff" : "#000",
                   display: "flex",
                   gap: 5,
                   alignItems: "center",
@@ -188,7 +199,9 @@ const LeftSidebar = () => {
                     strokeWidth="1.2"
                   />
                 </svg>
-                <p style={{ fontSize: "16px", margin: 0 }}>orders list</p>
+                <p style={{ fontSize: "16px", margin: 0 }}>
+                  {t("orders_list")}
+                </p>
               </Link>
               {showOrderListItems ? (
                 <FaArrowDown
@@ -216,7 +229,7 @@ const LeftSidebar = () => {
                 <p
                   style={{ fontSize: "14px", margin: 0, whiteSpace: "nowrap" }}
                 >
-                  orders from year
+                  {t("orders_from_year")}
                 </p>
                 <Link to={"/orderlist/yearly"}>
                   <Radio checked={location === "/orderlist/yearly"} />
@@ -235,7 +248,7 @@ const LeftSidebar = () => {
                 <p
                   style={{ fontSize: "14px", margin: 0, whiteSpace: "nowrap" }}
                 >
-                  orders from month
+                  {t("orders_from_month")}
                 </p>
                 <Link to={"/orderlist/monthly"}>
                   <Radio checked={location === "/orderlist/monthly"} />
@@ -254,7 +267,7 @@ const LeftSidebar = () => {
                 <p
                   style={{ fontSize: "14px", margin: 0, whiteSpace: "nowrap" }}
                 >
-                  orders from week
+                  {t("orders_from_week")}
                 </p>
                 <Link to={"/orderlist/weekly"}>
                   <Radio checked={location === "/orderlist/weekly"} />
@@ -262,13 +275,14 @@ const LeftSidebar = () => {
               </div>
             </>
           )}
-          {localStorage.role == "CallCenter" && (
+
+          {localStorage.role === "CallCenter" && (
             <div
               style={{
                 display: "flex",
                 justifyContent: "space-between",
-                background: activeTap == "fininshalPost" ? "#000" : "#fff",
-                color: activeTap == "fininshalPost" ? "#fff" : "#000",
+                background: activeTap === "fininshalPost" ? "#000" : "#fff",
+                color: activeTap === "fininshalPost" ? "#fff" : "#000",
                 borderRadius: "15px",
                 padding: "10px 10px",
                 alignItems: "center",
@@ -278,14 +292,14 @@ const LeftSidebar = () => {
                 to={"/fininshalPost"}
                 style={{
                   textDecoration: "none",
-                  color: activeTap == "fininshalPost" ? "#fff" : "#000",
+                  color: activeTap === "fininshalPost" ? "#fff" : "#000",
                   display: "flex",
                   gap: 5,
                   alignItems: "center",
                 }}
               >
                 <ManageHistoryIcon />
-                <p style={{ fontSize: "16px", margin: 0 }}>Management</p>
+                <p style={{ fontSize: "16px", margin: 0 }}>{t("management")}</p>
               </Link>
             </div>
           )}
@@ -294,8 +308,8 @@ const LeftSidebar = () => {
             style={{
               display: "flex",
               justifyContent: "space-between",
-              background: activeTap == "warehouse" ? "#000" : "#fff",
-              color: activeTap == "warehouse" ? "#fff" : "#000",
+              background: activeTap === "warehouse" ? "#000" : "#fff",
+              color: activeTap === "warehouse" ? "#fff" : "#000",
               borderRadius: "15px",
               padding: "10px 10px",
               alignItems: "center",
@@ -305,7 +319,7 @@ const LeftSidebar = () => {
               to={"/warehouse"}
               style={{
                 textDecoration: "none",
-                color: activeTap == "warehouse" ? "#fff" : "#000",
+                color: activeTap === "warehouse" ? "#fff" : "#000",
                 display: "flex",
                 gap: 5,
                 alignItems: "center",
@@ -333,7 +347,7 @@ const LeftSidebar = () => {
                   strokeLinejoin="round"
                 />
               </svg>
-              <p style={{ fontSize: "16px", margin: 0 }}>warehouse</p>
+              <p style={{ fontSize: "16px", margin: 0 }}>{t("warehouse")}</p>
             </Link>
 
             {showWarehouseItems ? (
@@ -358,7 +372,9 @@ const LeftSidebar = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ fontSize: "16px", margin: 0 }}>Add product</p>
+                <p style={{ fontSize: "16px", margin: 0 }}>
+                  {t("add_product")}
+                </p>
                 <Link to={"/warehouse/addProduct"}>
                   <Radio checked={location === "/warehouse/addProduct"} />
                 </Link>
@@ -373,7 +389,9 @@ const LeftSidebar = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ fontSize: "16px", margin: 0 }}>Edit product</p>
+                <p style={{ fontSize: "16px", margin: 0 }}>
+                  {t("edit_product")}
+                </p>
                 <Radio
                   checked={tapParts[2] === "editeProduct"}
                   onClick={() => {
@@ -385,12 +403,90 @@ const LeftSidebar = () => {
               </div>
             </>
           )}
+
+          {/* قسم الكوبونات الجديد */}
           <div
             style={{
               display: "flex",
               justifyContent: "space-between",
-              background: activeTap == "menumangement" ? "#000" : "#fff",
-              color: activeTap == "menumangement" ? "#fff" : "#000",
+              background: activeTap === "coupons" ? "#000" : "#fff",
+              color: activeTap === "coupons" ? "#fff" : "#000",
+              borderRadius: "15px",
+              padding: "10px 10px",
+              alignItems: "center",
+            }}
+          >
+            <Link
+              to={"/coupons"}
+              style={{
+                textDecoration: "none",
+                color: activeTap === "coupons" ? "#fff" : "#000",
+                display: "flex",
+                gap: 5,
+                alignItems: "center",
+              }}
+            >
+              <LocalOfferIcon /> {/* أيقونة الكوبونات */}
+              <p style={{ fontSize: "16px", margin: 0 }}>{t("coupons")}</p>
+            </Link>
+            {showCouponItems ? (
+              <FaArrowDown
+                onClick={() => setShowCouponItems(!showCouponItems)}
+              />
+            ) : (
+              <FaArrowRight
+                onClick={() => setShowCouponItems(!showCouponItems)}
+              />
+            )}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              background: activeTap === "deliverSettings" ? "#000" : "#fff",
+              color: activeTap === "deliverSettings" ? "#fff" : "#000",
+              borderRadius: "15px",
+              padding: "10px 10px",
+              alignItems: "center",
+            }}
+          >
+            <Link
+              to={"/deliverSettings"}
+              style={{
+                textDecoration: "none",
+                color: activeTap === "deliverSettings" ? "#fff" : "#000",
+                display: "flex",
+                gap: 5,
+                alignItems: "center",
+              }}
+            >
+              <DeliveryDiningIcon
+                sx={{
+                  fontSize: 20,
+                  color: activeTap === "deliverySettings" ? "#fff" : "#333",
+                }}
+              />
+              <p style={{ fontSize: "16px", margin: 0 }}>
+                {t("deliverySettings")}
+              </p>
+            </Link>
+            {showCouponItems ? (
+              <FaArrowDown
+                onClick={() => setShowCouponItems(!showCouponItems)}
+              />
+            ) : (
+              <FaArrowRight
+                onClick={() => setShowCouponItems(!showCouponItems)}
+              />
+            )}
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              background: activeTap === "menumangement" ? "#000" : "#fff",
+              color: activeTap === "menumangement" ? "#fff" : "#000",
               borderRadius: "15px",
               padding: "10px 10px",
               alignItems: "center",
@@ -400,27 +496,24 @@ const LeftSidebar = () => {
               to={"/menumangement"}
               style={{
                 textDecoration: "none",
-                color: activeTap == "menumangement" ? "#fff" : "#000",
+                color: activeTap === "menumangement" ? "#fff" : "#000",
                 display: "flex",
                 gap: 5,
                 alignItems: "center",
               }}
             >
-              {/* <BiFoodMenu /> */}
               <MenuBookIcon />
-              <p style={{ fontSize: "16px", margin: 0 }}>Menu</p>
+              <p style={{ fontSize: "16px", margin: 0 }}>{t("menu")}</p>
             </Link>
-          
-              <FaArrowRight />
-            
+            <FaArrowRight />
           </div>
 
           <div
             style={{
               display: "flex",
               justifyContent: "space-between",
-              background: activeTap == "team" ? "#000" : "#fff",
-              color: activeTap == "team" ? "#fff" : "#000",
+              background: activeTap === "team" ? "#000" : "#fff",
+              color: activeTap === "team" ? "#fff" : "#000",
               borderRadius: "15px",
               padding: "10px 10px",
               alignItems: "center",
@@ -434,7 +527,7 @@ const LeftSidebar = () => {
               }
               style={{
                 textDecoration: "none",
-                color: activeTap == "team" ? "#fff" : "#000",
+                color: activeTap === "team" ? "#fff" : "#000",
                 display: "flex",
                 gap: 5,
                 alignItems: "center",
@@ -455,7 +548,7 @@ const LeftSidebar = () => {
                   strokeLinejoin="round"
                 />
               </svg>
-              <p style={{ fontSize: "16px", margin: 0 }}>Team</p>
+              <p style={{ fontSize: "16px", margin: 0 }}>{t("team")}</p>
             </Link>
             {showTeamItems ? (
               <FaArrowDown onClick={() => setShowTeamItems(!showTeamItems)} />
@@ -483,7 +576,7 @@ const LeftSidebar = () => {
                       whiteSpace: "nowrap",
                     }}
                   >
-                    Users Team
+                    {t("users_team")}
                   </p>
                   <Link to={"/team/CallcenterTeam"}>
                     <Radio checked={location === "/team/CallcenterTeam"} />
@@ -499,7 +592,7 @@ const LeftSidebar = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ fontSize: "16px", margin: 0 }}>Stuff Team</p>
+                <p style={{ fontSize: "16px", margin: 0 }}>{t("stuff_team")}</p>
                 <Link to={"/team/stuffTeam"}>
                   <Radio checked={location === "/team/stuffTeam"} />
                 </Link>
@@ -513,7 +606,9 @@ const LeftSidebar = () => {
                   alignItems: "center",
                 }}
               >
-                <p style={{ fontSize: "15px", margin: 0 }}>Delivery Team</p>
+                <p style={{ fontSize: "15px", margin: 0 }}>
+                  {t("delivery_team")}
+                </p>
                 <Link to={"/team/deliveryTeam"}>
                   <Radio checked={location === "/team/deliveryTeam"} />
                 </Link>
@@ -528,12 +623,32 @@ const LeftSidebar = () => {
               borderRadius: "15px",
               padding: "10px 10px",
               alignItems: "center",
+              cursor: "pointer",
+            }}
+            onClick={() => changeLanguage()}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <TranslateIcon />
+              <p style={{ fontSize: "16px", margin: 0 }}>
+                {i18n.language === "ar" ? "English" : "العربية"}
+              </p>
+            </div>
+            <FaArrowRight />
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              borderRadius: "15px",
+              padding: "10px 10px",
+              alignItems: "center",
               marginTop: "auto",
               cursor: "pointer",
             }}
             onClick={handleLogout}
           >
-            <p style={{ fontSize: "16px", margin: 0 }}>log out</p>
+            <p style={{ fontSize: "16px", margin: 0 }}>{t("log_out")}</p>
             <FaArrowRight />
           </div>
         </div>

@@ -14,8 +14,10 @@ import {
 } from "@mui/material";
 import { Home, People } from "@mui/icons-material";
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const EditUser = () => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -46,11 +48,11 @@ const EditUser = () => {
   //   console.log(id);
 
   const [images, setImages] = useState([
-    { id: 1, file: null, preview: null, label: "Photo 1", width: 80 },
-    { id: 2, file: null, preview: null, label: "Photo 2", width: 170 },
+    { id: 1, file: null, preview: null, label: t('photo_1'), width: 80 },
+    { id: 2, file: null, preview: null, label: t('photo_2'), width: 170 },
   ]);
 
-  const [teamType, setTeamType] = useState("Team from resturant");
+  const [teamType, setTeamType] = useState(t('team_from_restaurant'));
   const [alert, setAlert] = useState({
     show: false,
     message: "",
@@ -69,7 +71,7 @@ const EditUser = () => {
     const file = e.target.files[0];
     if (file) {
       if (file.size > 4 * 1024 * 1024) {
-        showAlert("File size must be less than 4MB", "error");
+        showAlert(t('file_size_must_be_less_than_4mb'), "error");
         return;
       }
 
@@ -81,7 +83,7 @@ const EditUser = () => {
         "image/jpg",
       ];
       if (!validTypes.includes(file.type)) {
-        showAlert("Please select SVG, PNG, or JPG files only", "error");
+        showAlert(t('please_select_svg_png_or_jpg_files_only'), "error");
         return;
       }
 
@@ -131,7 +133,7 @@ const EditUser = () => {
       !formData.address ||
       !formData.password
     ) {
-      showAlert("Please fill in all required fields", "error");
+      showAlert(t('please_fill_in_all_required_fields'), "error");
       return;
     }
 
@@ -156,7 +158,7 @@ const EditUser = () => {
         }
       )
       .then((res) => {
-        showAlert(res.data.message || "Callcenter Editted successfully!");
+        showAlert(res.data.message || t('callcenter_edited_successfully'));
 
         setFormData({
           name: "",
@@ -169,7 +171,7 @@ const EditUser = () => {
       })
       .catch((error) => {
         showAlert(
-          "Error adding Callcenter maybe info was anthor Callcenter info!",
+          t('error_adding_callcenter_maybe_info_was_another'),
           "error"
         );
         console.error("Error:", error);
@@ -191,7 +193,7 @@ const EditUser = () => {
           component="h1"
           sx={{ fontWeight: "bold", mb: 1 }}
         >
-          Edit User
+          {t('edit_user')}
         </Typography>
         <Breadcrumbs aria-label="breadcrumb" sx={{ color: "text.secondary" }}>
           <Link
@@ -207,7 +209,7 @@ const EditUser = () => {
             // }}
           >
             <Home sx={{ mr: 0.5 }} fontSize="inherit" />
-            Dashboard
+            {t('dashboard')}
           </Link>
           <Link
             underline="hover"
@@ -217,10 +219,10 @@ const EditUser = () => {
             href="https://admin.asmaktharaa.io/team/stuffTeam"
           >
             <People sx={{ mr: 0.5 }} fontSize="inherit" />
-            teams
+            {t('teams')}
           </Link>
           <Typography color="primary" sx={{ fontWeight: 600 }}>
-            Edit User
+            {t('edit_user')}
           </Typography>
         </Breadcrumbs>
       </Box>
@@ -236,7 +238,7 @@ const EditUser = () => {
                 component="h2"
                 sx={{ mb: 2, fontWeight: "bold" }}
               >
-                User Information
+                {t('user_information')}
               </Typography>
               <Typography
                 variant="body2"
@@ -250,9 +252,9 @@ const EditUser = () => {
                   <Grid item xs={12} width={"100%"}>
                     <TextField
                       fullWidth
-                      label="Callcenter Name"
+                      label={t('callcenter_name')}
                       name="name"
-                      placeholder="Input User name"
+                      placeholder={t('input_user_name')}
                       value={formData.name}
                       onChange={handleInputChange}
                       required
@@ -264,9 +266,9 @@ const EditUser = () => {
                   <Grid item xs={12} width={"100%"}>
                     <TextField
                       fullWidth
-                      label="Phone"
+                      label={t('phone')}
                       name="phone"
-                      placeholder="Input Callcenter Phone Number"
+                      placeholder={t('input_callcenter_phone_number')}
                       value={formData.phone}
                       onChange={handleInputChange}
                       required
@@ -278,10 +280,10 @@ const EditUser = () => {
                   {/* <Grid item xs={12} width={'100%'}> 
                     <TextField
                       fullWidth
-                      label="Salary"
+                      label={t('salary')}
                       name="salary"
                       type="number"
-                      placeholder="Input Price"
+                      placeholder={t('input_price')}
                       value={formData.salary}
                       onChange={handleInputChange}
                       required
@@ -293,9 +295,9 @@ const EditUser = () => {
                   <Grid item xs={12} width={"100%"}>
                     <TextField
                       fullWidth
-                      label="Address"
+                      label={t('address')}
                       name="address"
-                      placeholder="Input Address"
+                      placeholder={t('input_address')}
                       value={formData.address}
                       onChange={handleInputChange}
                       required
@@ -309,10 +311,10 @@ const EditUser = () => {
                     <TextField
                       fullWidth
                       autoComplete="off"
-                      label="Password"
+                      label={t('password')}
                       name="password"
                       type="password"
-                      placeholder="Input Password"
+                      placeholder={t('input_password')}
                       value={formData.password}
                       onChange={handleInputChange}
                       required
@@ -333,7 +335,7 @@ const EditUser = () => {
                         },
                       }}
                     >
-                      Save User
+                      {t('save_user')}
                     </Button>
                   </Grid>
                 </Grid>
@@ -347,10 +349,10 @@ const EditUser = () => {
           <Card sx={{ borderRadius: 2, boxShadow: 2, mb: 2 }}>
             <CardContent sx={{ padding: 2 }}>
               <Typography variant="h6" component="h3" sx={{ mb: 1, fontWeight: 'bold' }}>
-                Image Callcenter
+                {t('image_callcenter')}
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                Note : Format photos SVG, PNG, or JPG (Max size 4mb)
+                {t('note_format_photos_svg_png_jpg_max_size_4mb')}
               </Typography>
 
               <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -430,7 +432,7 @@ const EditUser = () => {
                 sx={{ mt: 2 }}
                 onClick={handleSubmit}
               >
-                Save Callcenter
+                {t('save_callcenter')}
               </Button>
             </CardContent>
           </Card>
@@ -438,7 +440,7 @@ const EditUser = () => {
           <Card sx={{ borderRadius: 2, boxShadow: 2 }}>
             <CardContent sx={{ padding: 2 }}>
               <Typography variant="body2" color="text.secondary">
-                You can add up to 4 photos. SVG, PNG or JPG only.
+                {t('you_can_add_up_to_4_photos_svg_png_jpg_only')}
               </Typography>
             </CardContent>
           </Card>

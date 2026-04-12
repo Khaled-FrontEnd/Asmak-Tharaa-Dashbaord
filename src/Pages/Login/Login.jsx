@@ -1,6 +1,8 @@
 import Button from "@mui/joy/Button";
 import { useState } from "react";
 import axios from "axios";
+import toast from "react-hot-toast";
+
 
 function Login() {
   let [role, setRole] = useState("");
@@ -44,7 +46,7 @@ function Login() {
           window.location.href = "/";
         } else {
           console.log(res.data.message);
-          alert(res.data.message);
+          toast.error(res.data.message);
         }
       })
       .catch((err) => alert(err));
